@@ -1,0 +1,39 @@
+{
+  "id": "ch01-at-the-cafe",
+  "title": "At the Café",
+  "level": "A1",
+  "video": {
+    "src": "video.mp4",
+    "subtitles": "subtitles.vtt",
+    "poster": "poster.webp",
+    "durationSec": 48,
+    "hasSpeech": false
+  },
+  "words": [
+    { "id": "menu", "text": "menu", "image": "images/menu.svg", "clip": [8.5, 10.5] },
+    { "id": "coffee", "text": "coffee", "image": "images/coffee.svg", "clip": [14.5, 16.5] },
+    { "id": "cake", "text": "cake", "image": "images/cake.svg", "clip": [20.5, 22.5] },
+    { "id": "juice", "text": "juice", "image": "images/juice.svg", "clip": [26.5, 28.5] },
+    { "id": "water", "text": "water", "image": "images/water.svg", "clip": [32.5, 34.5] },
+    { "id": "sandwich", "text": "sandwich", "image": "images/sandwich.svg", "clip": [38.5, 40.5] }
+  ],
+  "sentences": [
+    { "id": "menu", "text": "Here is the menu.", "clip": [6.5, 11.5] },
+    { "id": "coffee", "text": "Can I have a coffee, please?", "clip": [12.5, 17.5], "acceptedOrders": ["Please, can I have a coffee?"] },
+    { "id": "cake", "text": "I would like a piece of cake.", "clip": [18.5, 23.5] },
+    { "id": "juice", "text": "How much is the juice?", "clip": [24.5, 29.5] },
+    { "id": "water", "text": "A glass of water, please.", "clip": [30.5, 35.5], "acceptedOrders": ["Please, a glass of water."] },
+    { "id": "sandwich", "text": "The sandwich is very good.", "clip": [36.5, 41.5] },
+    { "id": "thanks", "text": "Thank you very much.", "clip": [42.5, 47.5] }
+  ],
+  "activities": [
+    { "id": "video", "type": "video", "required": true, "minWatchedPct": 90 },
+    { "id": "vocab-picture-match", "type": "picture-match", "required": true, "words": "all", "passPct": 70 },
+    { "id": "vocab-listen-pick", "type": "listen-pick", "required": true, "words": "all" },
+    { "id": "vocab-memory", "type": "memory-pairs", "required": false, "words": "all" },
+    { "id": "vocab-spell", "type": "spell-it", "required": false, "words": ["menu", "cake", "juice", "water"] },
+    { "id": "vocab-fill-gap", "type": "fill-gap", "required": true, "words": "all" },
+    { "id": "build-sentences", "type": "sentence-builder", "required": true, "sentences": ["menu", "coffee", "cake", "juice", "thanks"], "distractors": 0 },
+    { "id": "say-it", "type": "pronunciation", "required": true, "sentences": ["menu", "coffee", "thanks"], "maxAttempts": 3 }
+  ]
+}

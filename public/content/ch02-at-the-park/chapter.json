@@ -1,0 +1,38 @@
+{
+  "id": "ch02-at-the-park",
+  "title": "At the Park",
+  "level": "A1",
+  "video": {
+    "src": "video.mp4",
+    "subtitles": "subtitles.vtt",
+    "poster": "poster.webp",
+    "durationSec": 48,
+    "hasSpeech": false
+  },
+  "words": [
+    { "id": "tree", "text": "tree", "image": "images/tree.svg", "clip": [8.5, 10.5] },
+    { "id": "dog", "text": "dog", "image": "images/dog.svg", "clip": [14.5, 16.5] },
+    { "id": "ball", "text": "ball", "image": "images/ball.svg", "clip": [20.5, 22.5] },
+    { "id": "bike", "text": "bike", "image": "images/bike.svg", "clip": [26.5, 28.5] },
+    { "id": "kite", "text": "kite", "image": "images/kite.svg", "clip": [32.5, 34.5] },
+    { "id": "bench", "text": "bench", "image": "images/bench.svg", "clip": [38.5, 40.5] }
+  ],
+  "sentences": [
+    { "id": "park", "text": "Let's go to the park!", "clip": [0.5, 5.5] },
+    { "id": "tree", "text": "Look at the big tree.", "clip": [6.5, 11.5] },
+    { "id": "dog", "text": "The dog is happy.", "clip": [12.5, 17.5] },
+    { "id": "ball", "text": "I can catch the ball.", "clip": [18.5, 23.5] },
+    { "id": "bike", "text": "I can ride my bike.", "clip": [24.5, 29.5] },
+    { "id": "kite", "text": "Let's fly a kite!", "clip": [30.5, 35.5] },
+    { "id": "bench", "text": "Let's sit on the bench.", "clip": [36.5, 41.5] }
+  ],
+  "activities": [
+    { "id": "video", "type": "video", "required": true },
+    { "id": "vocab-listen-pick", "type": "listen-pick", "required": true, "words": "all" },
+    { "id": "vocab-memory", "type": "memory-pairs", "required": true, "words": "all" },
+    { "id": "vocab-spell", "type": "spell-it", "required": false, "words": "all" },
+    { "id": "vocab-fill-gap", "type": "fill-gap", "required": true, "words": "all" },
+    { "id": "build-sentences", "type": "sentence-builder", "required": true, "sentences": ["tree", "dog", "ball", "bike"], "distractors": 1 },
+    { "id": "say-it", "type": "pronunciation", "required": true, "sentences": ["tree", "bike", "kite"] }
+  ]
+}

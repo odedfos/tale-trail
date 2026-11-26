@@ -5,6 +5,7 @@ import { pickDistinct, shuffled } from '../../lib/random';
 import { WordImage } from '../../ui/common';
 import type { ActivityProps } from '../types';
 import { activityWords } from './round';
+import { Icon } from '../../ui/icons';
 
 interface Card {
   key: string;
@@ -86,12 +87,12 @@ export function MemoryPairs(props: ActivityProps<ActivityBase & { maxPairs?: num
                 ) : c.word.image ? (
                   <WordImage chapter={chapter} word={c.word} />
                 ) : (
-                  <span className="memory-word" aria-hidden="true">🔊</span>
+                  <span className="memory-word"><Icon name="speaker" size={30} /></span>
                 )
               ) : (
                 <span className="memory-back" aria-hidden="true">?</span>
               )}
-              {matched.has(c.word.id) && <span className="mark" aria-hidden="true">✔</span>}
+              {matched.has(c.word.id) && <span className="mark"><Icon name="check" size={16} /></span>}
             </button>
           );
         })}

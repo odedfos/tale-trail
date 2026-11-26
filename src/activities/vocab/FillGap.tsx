@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ActivityBase, Word } from '../../content/types';
 import { findGapSentence } from '../../content/validate';
-import { ActionBar, AudioButton, Feedback, SeeInVideo } from '../../ui/common';
+import { ActionBar, AudioButton, Feedback, SeeInVideo, Stamp } from '../../ui/common';
 import type { ActivityProps } from '../types';
 import { Options } from './Options';
 import { activityWords, optionsFor, useWordRound } from './round';
@@ -47,10 +47,11 @@ export function FillGap(props: ActivityProps<ActivityBase & { options?: number }
   const filled = round.phase !== 'question';
   return (
     <div className="game">
-      <p className="gap-sentence">
+      <p className="gap-sentence torn-paper">
         {g.before}
         <span className={`gap-blank ${filled ? 'filled' : ''}`}>{filled ? w.text : ' '.repeat(Math.max(4, w.text.length))}</span>
         {g.after}
+        {round.phase === 'correct' && <Stamp text="Yes!" className="stamp-corner" />}
       </p>
       {round.phase === 'wrong' && (
         <div className="row-center">

@@ -4,6 +4,7 @@ import { paths } from '../router';
 import { StateError } from '../state/schema';
 import { exportFileName, parseImport, serialise, store, useGameState } from '../state/store';
 import { alertDialog, confirmDialog } from '../ui/dialog';
+import { Icon } from '../ui/icons';
 
 function Toggle({ label, checked, onChange, hint }: { label: string; checked: boolean; onChange: (v: boolean) => void; hint?: string }) {
   return (
@@ -72,8 +73,8 @@ export function Settings() {
   return (
     <div className="screen settings">
       <header className="top-bar">
-        <a className="icon-btn" href={paths.home()} aria-label="Back">
-          <span aria-hidden="true">←</span>
+        <a className="sticker-btn" href={paths.home()} aria-label="Back">
+          <Icon name="back" />
         </a>
         <div className="top-bar-mid">
           <h1 className="top-title">Settings</h1>
@@ -120,10 +121,10 @@ export function Settings() {
           <p className="muted">Progress is saved only on this device. Export it to keep a copy or move it to another device.</p>
           <div className="button-row">
             <button type="button" className="btn btn-secondary" onClick={doExport}>
-              <span aria-hidden="true">⬇</span> Export progress
+              <Icon name="download" size={20} /> Export progress
             </button>
             <button type="button" className="btn btn-secondary" onClick={() => fileRef.current?.click()}>
-              <span aria-hidden="true">⬆</span> Import progress
+              <Icon name="upload" size={20} /> Import progress
             </button>
             <input
               ref={fileRef}

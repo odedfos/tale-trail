@@ -1,6 +1,7 @@
 import type { LoadedChapter, Word } from '../../content/types';
 import { WordImage } from '../../ui/common';
 import type { Phase } from './round';
+import { CrossOut, Highlight, Stamp } from '../../ui/common';
 
 /** A grid of answer choices showing words or pictures, with correct/wrong marks. */
 export function Options({
@@ -35,8 +36,9 @@ export function Options({
             aria-label={pictures ? `Picture: ${o.text}` : o.text}
           >
             {pictures ? <WordImage chapter={chapter} word={o} /> : <span className="option-text">{o.text}</span>}
-            {state === 'is-correct' && <span className="mark" aria-hidden="true">✔</span>}
-            {state === 'is-wrong' && <span className="mark" aria-hidden="true">✖</span>}
+            {state === 'is-correct' && !pictures && <Highlight />}
+            {state === 'is-correct' && pictures && <Stamp text="Yes!" className="stamp-option" />}
+            {state === 'is-wrong' && <CrossOut />}
           </button>
         );
       })}

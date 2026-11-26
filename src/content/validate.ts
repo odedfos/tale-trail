@@ -61,6 +61,7 @@ export function validateCourse(course: unknown): Issue[] {
     if (seen.has(c.id)) out.push({ level: 'error', where, message: `duplicate chapter id "${c.id}"` });
     seen.add(c.id);
     if (typeof c.title !== 'string') out.push({ level: 'error', where, message: 'title is required' });
+    if (c.cover !== undefined && typeof c.cover !== 'string') out.push({ level: 'error', where, message: 'cover must be a file path' });
   });
   return out;
 }

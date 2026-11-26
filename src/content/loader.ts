@@ -74,6 +74,12 @@ async function checkMedia(baseUrl: string, chapterId: string, media: string[]) {
   reportDev(missing);
 }
 
+/** URL of a chapter's cover picture from course.json, if it has one. */
+export function coverUrl(course: Course, chapterId: string): string | undefined {
+  const ref = course.chapters.find((c) => c.id === chapterId);
+  return ref?.cover ? chapterBase(course, chapterId) + ref.cover : undefined;
+}
+
 /** Resolves a path from a chapter file to a URL. Absolute URLs pass through. */
 export function mediaUrl(chapter: LoadedChapter, path: string): string {
   return /^(https?:)?\/\//.test(path) || path.startsWith('data:') ? path : chapter.baseUrl + path;

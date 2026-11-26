@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { ActivityBase, Word } from '../../content/types';
 import { scrambled } from '../../lib/random';
 import { sfx } from '../../lib/audio';
-import { ActionBar, AudioButton, Feedback, SeeInVideo, WordImage } from '../../ui/common';
+import { ActionBar, AudioButton, Feedback, Photo, SeeInVideo, Stamp, WordImage } from '../../ui/common';
 import type { ActivityProps } from '../types';
 import { activityWords, useWordRound } from './round';
 
@@ -62,7 +62,12 @@ export function SpellIt(props: ActivityProps<ActivityBase & { showPicture?: bool
   return (
     <div className="game">
       <div className="prompt-row">
-        {activity.showPicture !== false && w.image && <WordImage chapter={chapter} word={w} className="prompt-image small" />}
+        {activity.showPicture !== false && w.image && (
+          <Photo className="prompt-photo small" tilt={-3}>
+            <WordImage chapter={chapter} word={w} className="prompt-image" />
+            {round.phase === 'correct' && <Stamp text="Yes!" className="stamp-photo" />}
+          </Photo>
+        )}
         <AudioButton key={round.turn} chapter={chapter} item={w} big autoPlay label="Listen again" />
       </div>
       <div className={`spell-slots ${round.phase}`} aria-label="Your spelling">

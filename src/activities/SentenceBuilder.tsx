@@ -5,8 +5,9 @@ import { sfx } from '../lib/audio';
 import { bareWord, matchOrder, sentenceTiles } from '../lib/match';
 import { pickDistinct, scrambled, shuffled } from '../lib/random';
 import { scoreFromItems } from '../state/progress';
-import { ActionBar, AudioButton, Feedback, SeeInVideo, type FeedbackState } from '../ui/common';
+import { ActionBar, AudioButton, Feedback, SeeInVideo, Stamp, type FeedbackState } from '../ui/common';
 import type { ActivityProps } from './types';
+import { Icon } from '../ui/icons';
 
 type Config = ActivityBase & {
   sentences?: Selection;
@@ -125,7 +126,10 @@ export function SentenceBuilder({ chapter, activity, setProgress, finish }: Acti
       </div>
       <div className={`answer-line ${result ? (result.ok ? 'correct' : 'wrong') : ''}`} aria-label="Your sentence" role="group">
         {done ? (
-          <p className="answer-final">{result.ok ? result.formatted : answer.map((t) => t.text).join(' ')}</p>
+          <>
+            <p className="answer-final">{result.ok ? result.formatted : answer.map((t) => t.text).join(' ')}</p>
+            {result.ok && <Stamp text={hints === 0 ? 'Great!' : 'Yes!'} className="stamp-corner" />}
+          </>
         ) : answer.length === 0 ? (
           <span className="answer-placeholder">Tap the words in order</span>
         ) : (
@@ -153,7 +157,7 @@ export function SentenceBuilder({ chapter, activity, setProgress, finish }: Acti
         ) : (
           <>
             <button type="button" className="btn btn-secondary" onClick={hint} aria-label="Hint: show the next word">
-              <span aria-hidden="true">💡</span> Hint
+              <Icon name="bulb" size={20} /> Hint
             </button>
             <button type="button" className="btn btn-primary btn-grow" disabled={answer.length === 0} onClick={check}>
               Check

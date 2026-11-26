@@ -17,7 +17,7 @@ export interface ActivityDefinition {
   type: string;
   /** Human name, e.g. "Picture match". */
   label: string;
-  /** Emoji icon shown with the instruction (FR-AC-1). */
+  /** Icon name (src/ui/icons.tsx) shown with the instruction (FR-AC-1). */
   icon: string;
   /** Default instruction; content can override it with `instruction`. */
   instruction: string;

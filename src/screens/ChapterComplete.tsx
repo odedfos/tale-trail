@@ -1,7 +1,7 @@
 import { navigate, paths } from '../router';
 import { chapterStatus } from '../state/progress';
 import { useGameState } from '../state/store';
-import { AudioButton, Stars, WordImage } from '../ui/common';
+import { AudioButton, Stamp, Stars, Tape, WordImage } from '../ui/common';
 import { Loading, useChapter, useCourse } from '../ui/content';
 
 export function ChapterComplete({ chapterId }: { chapterId: string }) {
@@ -17,16 +17,17 @@ export function ChapterComplete({ chapterId }: { chapterId: string }) {
   return (
     <div className="screen chapter-complete">
       <main className="center">
-        <div className="celebrate" aria-hidden="true">
-          🏆
+        <div className="complete-head notebook">
+          <Tape color="sun" className="tape-top" />
+          <h1>Chapter complete!</h1>
+          <p className="muted">{chapter.title}</p>
+          <Stars count={stars} size="lg" />
+          <Stamp text="done!" stars={stars} className="stamp-corner stamp-big" />
         </div>
-        <h1>Chapter complete!</h1>
-        <p className="muted">{chapter.title}</p>
-        <Stars count={stars} size="lg" />
-        <h2>Words you learned</h2>
+        <h2 className="hand-heading">Words for your word book</h2>
         <ul className="learned">
-          {chapter.words.map((w) => (
-            <li key={w.id}>
+          {chapter.words.map((w, i) => (
+            <li key={w.id} className="sticker-card" style={{ transform: `rotate(${[-3, 2, -1, 3, -2, 1][i % 6]}deg)` }}>
               <WordImage chapter={chapter} word={w} />
               <span>{w.text}</span>
               <AudioButton chapter={chapter} item={w} />
@@ -36,7 +37,7 @@ export function ChapterComplete({ chapterId }: { chapterId: string }) {
       </main>
       <div className="action-bar">
         <button type="button" className="btn btn-secondary" onClick={() => navigate(paths.home())}>
-          Home
+          Trail
         </button>
         {nextOpen && (
           <button type="button" className="btn btn-primary btn-grow" onClick={() => navigate(paths.chapter(next.id))}>

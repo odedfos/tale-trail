@@ -7,6 +7,7 @@ import { YT_PLAYING, loadYouTube, type YTPlayer } from '../lib/youtube';
 import { useGameState } from '../state/store';
 import { ActionBar } from '../ui/common';
 import type { ActivityProps } from './types';
+import { Icon } from '../ui/icons';
 
 type VideoConfig = ActivityBase & { minWatchedPct?: number; highlightWords?: boolean };
 
@@ -272,7 +273,7 @@ export function VideoActivity({ chapter, activity, finish }: ActivityProps<Video
         )}
         {!playing && !error && (
           <button type="button" className="video-big-play" onClick={toggle} aria-label="Play video">
-            <span aria-hidden="true">▶</span>
+            <Icon name="play" size={34} />
           </button>
         )}
       </div>
@@ -283,19 +284,19 @@ export function VideoActivity({ chapter, activity, finish }: ActivityProps<Video
       )}
       <div className="video-controls" role="toolbar" aria-label="Video controls">
         <button type="button" className="ctrl" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
-          <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+          <Icon name={playing ? 'pause' : 'play'} />
         </button>
         <button type="button" className="ctrl" onClick={back5} aria-label="Replay last 5 seconds">
-          <span aria-hidden="true">↺5</span>
+          <Icon name="replay5" /> 5s
         </button>
         <button type="button" className="ctrl" onClick={toggleRate} aria-label={`Speed ${rate === 1 ? 'normal' : 'slow'}, tap to change`}>
           {rate === 1 ? '1×' : '0.75×'}
         </button>
         <button type="button" className={`ctrl ${subs ? 'on' : ''}`} onClick={() => setSubs(!subs)} aria-pressed={subs} aria-label="Subtitles">
-          CC
+          <Icon name="cc" />
         </button>
         <button type="button" className="ctrl" onClick={fullscreen} aria-label="Full screen">
-          <span aria-hidden="true">⛶</span>
+          <Icon name="expand" />
         </button>
       </div>
       <div className="watch-meter">
@@ -303,7 +304,7 @@ export function VideoActivity({ chapter, activity, finish }: ActivityProps<Video
           <div className="progress-fill" style={{ width: `${Math.min(100, watched)}%` }} />
           <div className="progress-goal" style={{ left: `${minPct}%` }} aria-hidden="true" />
         </div>
-        <span className="muted">{passed ? 'Watched! ✔' : `Watched ${watched}% – watch to ${minPct}%`}</span>
+        <span className="muted">{passed ? 'Watched! Tap Done.' : `Watched ${watched}% – watch to ${minPct}%`}</span>
       </div>
       <ActionBar>
         <button type="button" className="btn btn-primary btn-block" disabled={!passed} onClick={() => finish(100)}>

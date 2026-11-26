@@ -20,6 +20,8 @@ export interface CourseChapterRef {
   title: string;
   /** Folder under /content holding chapter.json and media. Defaults to the chapter id. */
   path?: string;
+  /** Cover picture for the home map, relative to the chapter folder. */
+  cover?: string;
 }
 
 export interface VideoSource {

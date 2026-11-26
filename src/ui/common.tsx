@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { mediaUrl } from '../content/loader';
 import type { Clip, LoadedChapter, Word } from '../content/types';
 import { playItem, stopAudio, type Playable } from '../lib/audio';
+import { Icon } from './icons';
 
 export function Stars({ count, max = 3, size = 'md' }: { count: number; max?: number; size?: 'sm' | 'md' | 'lg' }) {
   return (
@@ -15,16 +16,61 @@ export function Stars({ count, max = 3, size = 'md' }: { count: number; max?: nu
   );
 }
 
+const BOX_TILT = [-4, 3, -2, 4, -3, 2, -1, 3, -4, 2];
+
+/**
+ * Progress as a strip of pen-drawn boxes that get a stamped star (FR-AC-3).
+ * Long rounds fall back to a filled paper bar.
+ */
 export function ProgressBar({ done, total }: { done: number; total: number }) {
+  const label = `${done} of ${total} done`;
+  if (total <= 10)
+    return (
+      <div className="progress paper-strip" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={label}>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={i < done ? 'progress-box on' : 'progress-box'} style={{ transform: `rotate(${BOX_TILT[i % BOX_TILT.length]}deg)` }} aria-hidden="true">
+            {i < done ? '★' : ''}
+          </span>
+        ))}
+      </div>
+    );
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   return (
-    <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label="Progress">
+    <div className="progress paper-strip" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={label}>
       <div className="progress-track">
         <div className="progress-fill" style={{ width: `${pct}%` }} />
       </div>
       <span className="progress-label">
-        {done} / {total}
+        {done}/{total}
       </span>
+    </div>
+  );
+}
+
+/** A rubber-stamp mark that thumps down (the scrapbook's "right answer" moment). */
+export function Stamp({ text = 'Great!', stars, className = '' }: { text?: string; stars?: number; className?: string }) {
+  return (
+    <span className={`stamp ${className}`} aria-hidden="true">
+      <span className="stamp-ink" />
+      <span className="stamp-face">
+        <span className="stamp-text">{text}</span>
+        {stars !== undefined && <span className="stamp-stars">{'★'.repeat(stars) || '·'}</span>}
+      </span>
+    </span>
+  );
+}
+
+/** A strip of washi tape. */
+export function Tape({ color = 'sun', className = '' }: { color?: 'sun' | 'teal' | 'tomato' | 'sky'; className?: string }) {
+  return <span className={`tape tape-${color} ${className}`} aria-hidden="true" />;
+}
+
+/** A polaroid-style photo frame with optional tape and stamp. */
+export function Photo({ children, caption, tilt = 0, className = '' }: { children: ReactNode; caption?: ReactNode; tilt?: number; className?: string }) {
+  return (
+    <div className={`photo ${className}`} style={{ '--tilt': `${tilt}deg` } as CSSProperties}>
+      {children}
+      {caption && <div className="photo-caption">{caption}</div>}
     </div>
   );
 }
@@ -73,7 +119,7 @@ export function AudioButton({
       onClick={play}
       aria-label={label ?? `Listen: ${item.text}`}
     >
-      <span aria-hidden="true">🔊</span>
+      <Icon name="speaker" size={big ? 30 : 20} />
       {label && big ? <span className="btn-audio-label">{label}</span> : null}
     </button>
   );
@@ -94,12 +140,12 @@ export function Feedback({ state }: { state: FeedbackState }) {
   if (state.kind === 'correct')
     return (
       <div className="feedback correct" aria-live="polite">
-        <span aria-hidden="true">✔</span> {state.text ?? PRAISE[Math.floor(Math.random() * PRAISE.length)]}
+        <Icon name="check" size={20} /> {state.text ?? PRAISE[Math.floor(Math.random() * PRAISE.length)]}
       </div>
     );
   return (
     <div className="feedback wrong" aria-live="polite">
-      <span aria-hidden="true">✖</span> <span>Not quite. The answer is: {state.answer}</span>
+      <Icon name="cross" size={20} /> <span>Not quite. The answer is: {state.answer}</span>
     </div>
   );
 }
@@ -116,7 +162,7 @@ export function SeeInVideo({ chapter, clip }: { chapter: LoadedChapter; clip?: C
   return (
     <>
       <button type="button" className="btn-link" onClick={() => setOpen(true)}>
-        <span aria-hidden="true">🎬</span> See it in the video
+        <Icon name="film" size={20} /> See it in the video
       </button>
       {open && <ClipModal chapter={chapter} clip={clip} onClose={() => setOpen(false)} />}
     </>
@@ -178,7 +224,7 @@ function ClipModal({ chapter, clip, onClose }: { chapter: LoadedChapter; clip: C
                 }
               }}
             >
-              <span aria-hidden="true">↺</span> Again
+              <Icon name="retry" size={20} /> Again
             </button>
           )}
           <button ref={closeRef} type="button" className="btn btn-primary" onClick={onClose}>
@@ -187,5 +233,23 @@ function ClipModal({ chapter, clip, onClose }: { chapter: LoadedChapter; clip: C
         </div>
       </div>
     </div>
+  );
+}
+
+/** A marker highlighter swipe behind a right answer. */
+export function Highlight() {
+  return (
+    <svg className="mark-highlight" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
+      <path className="mark-draw" pathLength={1} d="M6 26 C 30 14, 60 30, 114 16" />
+    </svg>
+  );
+}
+
+/** A pen line through a wrong answer. */
+export function CrossOut() {
+  return (
+    <svg className="mark-cross" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <path className="mark-draw" pathLength={1} d="M4 20 C 30 8, 60 22, 96 8" />
+    </svg>
   );
 }

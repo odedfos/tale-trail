@@ -5,7 +5,8 @@ import { playFile, sfx, speak, stopAudio } from '../lib/audio';
 import { navigate, paths, setLeaveGuard } from '../router';
 import { activityStatuses, chapterStatus, nextActivity, passPct, recordResult, starsFor, thresholds } from '../state/progress';
 import { store, useGameState } from '../state/store';
-import { ActionBar, ProgressBar, Stars } from '../ui/common';
+import { ActionBar, ProgressBar, Stamp, Stars, Tape } from '../ui/common';
+import { Icon } from '../ui/icons';
 import { Loading, useChapter, useCourse } from '../ui/content';
 
 interface Result {
@@ -104,8 +105,8 @@ export function ActivityScreen({ chapterId, activityId }: { chapterId: string; a
   return (
     <div className="screen activity-screen">
       <header className="top-bar">
-        <button type="button" className="icon-btn" onClick={() => navigate(paths.chapter(chapterId))} aria-label="Back to chapter">
-          <span aria-hidden="true">←</span>
+        <button type="button" className="sticker-btn" onClick={() => navigate(paths.chapter(chapterId))} aria-label="Back to chapter">
+          <Icon name="back" />
         </button>
         <div className="top-bar-mid">
           {!result && !def.hideProgress && progress.total > 0 ? (
@@ -116,32 +117,35 @@ export function ActivityScreen({ chapterId, activityId }: { chapterId: string; a
         </div>
         <button
           type="button"
-          className="icon-btn"
+          className="sticker-btn tilt-right"
           onClick={() => store.updateSettings({ sound: !state.settings.sound })}
           aria-label={state.settings.sound ? 'Mute sound effects' : 'Turn on sound effects'}
           aria-pressed={!state.settings.sound}
         >
-          <span aria-hidden="true">{state.settings.sound ? '🔔' : '🔕'}</span>
+          <Icon name={state.settings.sound ? 'sound' : 'mute'} />
         </button>
       </header>
 
       {result ? (
         <div className="result" role="status">
-          <div className="result-icon" aria-hidden="true">
-            {result.score >= passPct(activity) ? '🎉' : '💪'}
+          <div className="result-card notebook">
+            <Tape color="teal" className="tape-top" />
+            <h1>{result.score >= passPct(activity) ? 'Well done!' : 'Almost there!'}</h1>
+            <p className="result-score">{result.score}%</p>
+            <Stars count={result.stars} size="lg" />
+            {result.best > result.score && <p className="muted">Your best: {result.best}%</p>}
+            {result.score < passPct(activity) && (
+              <p>
+                You need {passPct(activity)}% to pass.{result.passed ? ' You passed this before, so you can go on.' : ' Try again!'}
+              </p>
+            )}
+            {result.score >= passPct(activity) && (
+              <Stamp text={result.stars >= 3 ? 'Super!' : result.stars === 2 ? 'Great!' : 'Done!'} className="stamp-result" />
+            )}
           </div>
-          <h1>{result.score >= passPct(activity) ? 'Well done!' : 'Almost there!'}</h1>
-          <Stars count={result.stars} size="lg" />
-          <p className="result-score">{result.score}%</p>
-          {result.best > result.score && <p className="muted">Your best: {result.best}%</p>}
-          {result.score < passPct(activity) && (
-            <p>
-              You need {passPct(activity)}% to pass.{result.passed ? ' You passed this before, so you can go on.' : ' Try again!'}
-            </p>
-          )}
           <ActionBar>
             <button type="button" className="btn btn-secondary" onClick={retry}>
-              <span aria-hidden="true">↺</span> Retry
+              <Icon name="retry" size={20} /> Retry
             </button>
             <button type="button" className="btn btn-primary btn-grow" onClick={cont} disabled={!result.passed}>
               Continue
@@ -150,13 +154,13 @@ export function ActivityScreen({ chapterId, activityId }: { chapterId: string; a
         </div>
       ) : (
         <main className="activity-body" key={attempt}>
-          <div className="instruction">
-            <span className="instruction-icon" aria-hidden="true">
-              {def.icon}
+          <div className="instruction torn-paper">
+            <span className="instruction-icon">
+              <Icon name={def.icon} size={26} />
             </span>
             <p>{instruction}</p>
-            <button type="button" className="icon-btn small" onClick={playInstruction} aria-label="Read the instruction aloud">
-              <span aria-hidden="true">🔈</span>
+            <button type="button" className="round-btn teal" onClick={playInstruction} aria-label="Read the instruction aloud">
+              <Icon name="speaker" size={20} />
             </button>
           </div>
           <Component chapter={chapter} activity={activity} setProgress={setProgress} finish={finish} />

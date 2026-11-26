@@ -1,10 +1,23 @@
 {
   "id": "tale-trail",
   "title": "Tale Trail",
-  "scoring": { "twoStars": 85, "threeStars": 95 },
-  "features": { "streak": true },
+  "scoring": {
+    "twoStars": 85,
+    "threeStars": 95
+  },
+  "features": {
+    "streak": true
+  },
   "chapters": [
-    { "id": "ch01-at-the-cafe", "title": "At the Café" },
-    { "id": "ch02-at-the-park", "title": "At the Park" }
+    {
+      "id": "ch01-at-the-cafe",
+      "title": "At the Café",
+      "cover": "cover.svg"
+    },
+    {
+      "id": "ch02-at-the-park",
+      "title": "At the Park",
+      "cover": "cover.svg"
+    }
   ]
 }

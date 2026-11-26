@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { ActivityBase } from '../../content/types';
-import { ActionBar, Feedback, SeeInVideo, WordImage } from '../../ui/common';
+import { ActionBar, Feedback, Photo, SeeInVideo, Stamp, Tape, WordImage } from '../../ui/common';
 import type { ActivityProps } from '../types';
 import { Options } from './Options';
 import { activityWords, optionsFor, useWordRound } from './round';
@@ -20,7 +20,11 @@ export function PictureMatch(props: ActivityProps<ActivityBase & { options?: num
   if (!w) return null;
   return (
     <div className="game">
-      <WordImage chapter={chapter} word={w} className="prompt-image" />
+      <Photo className="prompt-photo" tilt={2}>
+        <Tape color="sun" className="tape-corner" />
+        <WordImage chapter={chapter} word={w} className="prompt-image" />
+        {round.phase === 'correct' && <Stamp text="Great!" className="stamp-photo" />}
+      </Photo>
       <Options
         chapter={chapter}
         options={options}

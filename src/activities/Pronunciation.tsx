@@ -7,8 +7,9 @@ import { shuffled } from '../lib/random';
 import { MicError, recognitionSupported, recordingSupported, startCapture, type Capture } from '../lib/speech';
 import { scoreFromItems } from '../state/progress';
 import { store, useGameState } from '../state/store';
-import { ActionBar, AudioButton, SeeInVideo } from '../ui/common';
+import { ActionBar, AudioButton, SeeInVideo, Stamp } from '../ui/common';
 import type { ActivityProps } from './types';
+import { Icon } from '../ui/icons';
 
 type Config = ActivityBase & { sentences?: Selection; maxAttempts?: number };
 
@@ -135,8 +136,8 @@ export function Pronunciation({ chapter, activity, setProgress, finish }: Activi
   if (phase === 'mic-intro') {
     return (
       <div className="game mic-intro">
-        <div className="big-icon" aria-hidden="true">
-          🎤
+        <div className="big-icon">
+          <Icon name="mic" size={64} />
         </div>
         <h2>Let&apos;s use the microphone</h2>
         <p>The game listens when you tap the mic, so it can check how you say the sentence.</p>
@@ -166,29 +167,30 @@ export function Pronunciation({ chapter, activity, setProgress, finish }: Activi
   return (
     <div className="game">
       <p className={`mode-badge ${scored ? 'auto' : 'self'}`} role="status">
-        {scored ? '🎧 Speech check is on' : '🙋 Self-check mode: listen, then decide'}
+        {scored ? 'Speech check is on' : 'Self-check: listen, then decide'}
       </p>
       {fallbackReason && <p className="notice">{fallbackReason}</p>}
 
-      <div className="say-sentence" aria-label="Sentence to say">
+      <div className="say-sentence torn-paper" aria-label="Sentence to say">
         {phase === 'result' && last?.words && last.heard
           ? last.words.map((w, i) => (
               <span key={i} className={w.ok ? 'say-word ok' : 'say-word miss'}>
                 <span className="sr-only">{w.ok ? 'heard: ' : 'missed: '}</span>
                 {w.word}
-                <span className="say-mark" aria-hidden="true">
-                  {w.ok ? '✔' : '✖'}
+                <span className="say-mark">
+                  <Icon name={w.ok ? 'check' : 'cross'} size={13} />
                 </span>
               </span>
             ))
           : s.text}
+        {phase === 'result' && scored && last?.heard && last.score >= 70 && <Stamp text={last.score >= 90 ? 'Super!' : 'Good!'} className="stamp-corner" />}
       </div>
 
       <div className="row-center spaced">
         <AudioButton key={s.id} chapter={chapter} item={s} big label="Listen" autoPlay={phase === 'ready' && attempts.length === 0} />
         {phase === 'result' && last?.recordingUrl && (
           <button type="button" className="btn-audio big mine" onClick={() => void playFile(last.recordingUrl!)} aria-label="Play my voice">
-            <span aria-hidden="true">🗣️</span>
+            <Icon name="voice" size={30} />
             <span className="btn-audio-label">My voice</span>
           </button>
         )}
@@ -215,11 +217,11 @@ export function Pronunciation({ chapter, activity, setProgress, finish }: Activi
         <div className="mic-area">
           {phase === 'recording' ? (
             <button type="button" className="mic recording" onClick={stop} aria-label="Stop recording">
-              <span aria-hidden="true">■</span>
+              <Icon name="stop" size={38} />
             </button>
           ) : (
             <button type="button" className="mic" onClick={() => void record()} disabled={phase === 'thinking'} aria-label={micBlocked ? 'I said it' : 'Tap and say the sentence'}>
-              <span aria-hidden="true">{micBlocked ? '🗣️' : '🎤'}</span>
+              <Icon name={micBlocked ? 'voice' : 'mic'} size={40} />
             </button>
           )}
           <p className="muted center">
@@ -242,7 +244,7 @@ export function Pronunciation({ chapter, activity, setProgress, finish }: Activi
             <>
               {attemptsLeft > 0 && best < 100 && (
                 <button type="button" className="btn btn-secondary" onClick={() => setPhase('ready')}>
-                  <span aria-hidden="true">↺</span> Try again
+                  <Icon name="retry" size={20} /> Try again
                 </button>
               )}
               <button type="button" className="btn btn-primary btn-grow" onClick={() => nextSentence(best / 100)}>
@@ -254,14 +256,14 @@ export function Pronunciation({ chapter, activity, setProgress, finish }: Activi
               <button type="button" className="btn btn-secondary" onClick={() => selfRate(false)}>
                 {attemptsLeft > 0 ? (
                   <>
-                    <span aria-hidden="true">↺</span> Try again
+                    <Icon name="retry" size={20} /> Try again
                   </>
                 ) : (
                   'Skip'
                 )}
               </button>
               <button type="button" className="btn btn-primary btn-grow" onClick={() => selfRate(true)}>
-                <span aria-hidden="true">✔</span> I got it
+                <Icon name="check" size={20} /> I got it
               </button>
             </>
           ))}

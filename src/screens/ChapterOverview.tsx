@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { getActivityType, playableActivities, titleFor } from '../activities/registry';
-import { mediaUrl } from '../content/loader';
+import { coverUrl, mediaUrl } from '../content/loader';
 import { navigate, paths } from '../router';
 import { activityStatuses, chapterStatus, isRequired, nextActivity } from '../state/progress';
 import { useGameState } from '../state/store';
-import { Stars } from '../ui/common';
+import { Photo, Stamp, Stars, Tape } from '../ui/common';
+import { Icon } from '../ui/icons';
 import { Loading, useChapter, useCourse } from '../ui/content';
 
 export function ChapterOverview({ chapterId }: { chapterId: string }) {
@@ -23,12 +24,13 @@ export function ChapterOverview({ chapterId }: { chapterId: string }) {
   const statuses = activityStatuses(activities, progress);
   const next = nextActivity(activities, progress);
   const num = course.chapters.findIndex((c) => c.id === chapterId) + 1;
+  const cover = coverUrl(course, chapterId);
 
   return (
     <div className="screen chapter-overview">
       <header className="top-bar">
-        <a className="icon-btn" href={paths.home()} aria-label="Back to chapters">
-          <span aria-hidden="true">←</span>
+        <a className="sticker-btn" href={paths.home()} aria-label="Back to chapters">
+          <Icon name="back" />
         </a>
         <div className="top-bar-mid">
           <span className="top-title">Chapter {num}</span>
@@ -37,20 +39,24 @@ export function ChapterOverview({ chapterId }: { chapterId: string }) {
       </header>
       <main>
         <div className="chapter-hero">
-          {chapter.video.poster ? (
-            <img src={mediaUrl(chapter, chapter.video.poster)} alt="" className="chapter-thumb" />
-          ) : (
-            <div className="chapter-thumb placeholder" aria-hidden="true">
-              🎬
-            </div>
-          )}
-          <h1>{chapter.title}</h1>
-          <p className="muted">
-            {chapter.level && <span className="badge">{chapter.level}</span>} {chapter.words.length} words · {chapter.sentences.length} sentences
+          <Photo className="hero-photo" tilt={-2} caption={<h1 className="hero-title">{chapter.title}</h1>}>
+            <Tape color="teal" className="tape-top" />
+            {cover ? (
+              <img src={cover} alt="" className="photo-img" />
+            ) : chapter.video.poster ? (
+              <img src={mediaUrl(chapter, chapter.video.poster)} alt="" className="photo-img wide" />
+            ) : (
+              <span className="photo-img wide photo-blank" aria-hidden="true">
+                <Icon name="film" size={48} />
+              </span>
+            )}
+            {status === 'complete' && <Stamp text="done!" stars={progress?.stars ?? 0} className="stamp-corner" />}
+          </Photo>
+          <p className="chapter-meta">
+            {chapter.level && <span className="sticker sticker-sun small">{chapter.level}</span>} {chapter.words.length} words, {chapter.sentences.length} sentences
           </p>
-          {status === 'complete' && <Stars count={progress?.stars ?? 0} size="md" />}
         </div>
-        <ol className="activity-list">
+        <ol className="activity-list notebook">
           {activities.map((a, i) => {
             const st = statuses[i];
             const p = progress?.activities[a.id];
@@ -64,8 +70,11 @@ export function ChapterOverview({ chapterId }: { chapterId: string }) {
                   onClick={() => navigate(paths.activity(chapterId, a.id))}
                   aria-label={`${titleFor(a)}${isRequired(a) ? '' : ' (extra)'}: ${st === 'passed' ? `done, ${p?.stars ?? 0} stars` : st}`}
                 >
-                  <span className="activity-icon" aria-hidden="true">
-                    {st === 'locked' ? '🔒' : def.icon}
+                  <span className={`check-box ${st}`} aria-hidden="true">
+                    {st === 'passed' ? '★' : st === 'locked' ? <Icon name="lock" size={16} /> : ''}
+                  </span>
+                  <span className="activity-icon">
+                    <Icon name={def.icon} size={24} />
                   </span>
                   <span className="activity-name">
                     {titleFor(a)}
@@ -81,11 +90,11 @@ export function ChapterOverview({ chapterId }: { chapterId: string }) {
       <div className="action-bar">
         {next ? (
           <button type="button" className="btn btn-primary btn-block btn-big" onClick={() => navigate(paths.activity(chapterId, next.id))}>
-            {progress && Object.keys(progress.activities).length > 0 ? 'Continue' : 'Start'}: {titleFor(next)}
+            {progress && Object.keys(progress.activities).length > 0 ? 'Keep going' : 'Start'}: {titleFor(next)}
           </button>
         ) : (
           <button type="button" className="btn btn-primary btn-block btn-big" onClick={() => navigate(paths.home())}>
-            Back to chapters
+            Back to the trail
           </button>
         )}
       </div>

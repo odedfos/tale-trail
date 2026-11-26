@@ -37,6 +37,7 @@ if (course !== undefined) {
     if (chapter === undefined) continue;
     const { issues: chIssues, media } = validateChapter(chapter, ref.id);
     issues.push(...chIssues);
+    if (typeof ref.cover === 'string') media.push(ref.cover);
     for (const m of media) {
       if (/^(https?:)?\/\//.test(m)) continue;
       const p = join(dir, m);
